@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazibuko Civil Works (MCW) - Property Maintenance &amp; Civil Site Support</title>
+    <meta name="description" content="Reliable lawn mowing, facility cleaning, handyman maintenance, and civil rubble removal across Soweto and Gauteng. Free callout within 20 km.">
+
+    <!-- Open Graph / WhatsApp Link Preview Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mazibuko Civil Works (MCW)">
+    <meta property="og:locale" content="en_ZA">
+    <meta property="og:title" content="Mazibuko Civil Works (MCW) | Property Maintenance &amp; Civil Site Support">
+    <meta property="og:description" content="Quality lawn care, facility cleaning, property repairs, and site rubble removal in Soweto &amp; Gauteng. Free callout within 20 km. Get an instant online price estimate.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        mcw: {
+                            green: '#3d7a24',
+                            greenhover: '#2d5e19',
+                            greenlight: '#e8f5e2',
+                            gold: '#cf921c',
+                            goldhover: '#b07a14',
+                            dark: '#0e1d0a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism & Transitions */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(61, 122, 36, 0.12);
+        }
+        .glass-card {
+            background: rgba(14, 29, 10, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .hero-img {
+            filter: saturate(1.18) contrast(1.04);
+            transition: opacity 0.8s ease-in-out, transform 6s ease-out;
+        }
+        .hero-slide-active .hero-img {
+            transform: scale(1.06);
+        }
+        .gold-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .gold-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #cf921c, #f0b942);
+            border-radius: 999px;
+        }
+        .service-card {
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -12px rgba(61, 122, 36, 0.22);
+            border-color: #3d7a24;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
+        }
+        .live-dot {
+            animation: pulse-dot 2s infinite ease-in-out;
+        }
+        .progress-bar-fill {
+            transition: width 0.1s linear;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-mcw-dark font-sans antialiased selection:bg-mcw-green selection:text-white">
+
+    <!-- NAVBAR -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-mcw-green text-white flex items-center justify-center shadow-lg shadow-mcw-green/30 group-hover:bg-mcw-greenhover transition">
+                    <i class="fa-solid fa-helmet-safety text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-xl tracking-tight text-mcw-dark block leading-none">MCW</span>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-mcw-green">Mazibuko Civil Works</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
+                <a href="#services" class="hover:text-mcw-green transition">Services</a>
+                <a href="#estimator" class="hover:text-mcw-green transition">Instant Estimator</a>
+                <a href="#why-mcw" class="hover:text-mcw-green transition">Why MCW</a>
+                <a href="#contact" class="hover:text-mcw-green transition">Contact</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-3">
+                <a href="tel:+27698777757" class="text-sm font-bold text-mcw-dark hover:text-mcw-green px-3 py-2 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-phone text-mcw-green"></i> 069 877 7757
+                </a>
+                <a href="#estimator" class="bg-mcw-gold hover:bg-mcw-goldhover text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-mcw-gold/30 transition">
+                    Get Instant Quote
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center text-mcw-dark">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-3 shadow-xl">
+            <a href="#services" class="block py-2 font-semibold text-slate-700 hover:text-mcw-green">Services</a>
+            <a href="#estimator" class="block py-2 font-semibold text-slate-700 hover:text-mcw-green">Instant Estimator</a>
+            <a href="#why-mcw" class="block py-2 font-semibold text-slate-700 hover:text-mcw-green">Why MCW</a>
+            <a href="#contact" class="block py-2 font-semibold text-slate-700 hover:text-mcw-green">Contact</a>
+            <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
+                <a href="tel:+27698777757" class="w-full text-center bg-mcw-greenlight text-mcw-green font-bold py-2.5 rounded-xl">
+                    <i class="fa-solid fa-phone mr-2"></i>069 877 7757
+                </a>
+                <a href="#estimator" class="w-full text-center bg-mcw-gold text-white font-bold py-2.5 rounded-xl">
+                    Get Instant Quote
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO WITH DYNAMIC PICTURE-CHANGING DASHBOARD -->
+    <section id="top" class="relative pt-20 min-h-[88vh] flex items-center bg-mcw-dark overflow-hidden">
+        <!-- Background Slides Container -->
+        <div id="heroSlides" class="absolute inset-0">
+            <!-- Slide 1 -->
+            <div class="hero-slide hero-slide-active absolute inset-0 opacity-100 transition-opacity duration-700">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1800&auto=format&fit=crop" alt="Civil Rubble Removal" class="hero-img w-full h-full object-cover">
+            </div>
+            <!-- Slide 2 -->
+            <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700">
+                <img src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a2?q=80&w=1800&auto=format&fit=crop" alt="Lawn Mowing and Grounds" class="hero-img w-full h-full object-cover">
+            </div>
+            <!-- Slide 3 -->
+            <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1800&auto=format&fit=crop" alt="Facility and Site Cleaning" class="hero-img w-full h-full object-cover">
+            </div>
+            <!-- Slide 4 -->
+            <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700">
+                <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1800&auto=format&fit=crop" alt="Handyman and Property Repairs" class="hero-img w-full h-full object-cover">
+            </div>
+        </div>
+
+        <!-- Saturated Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0e1d0a]/92 via-[#0e1d0a]/75 to-[#1f3d13]/45"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-white space-y-6">
+                    <div class="inline-flex items-center gap-2.5 bg-white/10 border border-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-amber-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                        Soweto &amp; Gauteng &bull; Free Callout Within 20 km
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight">
+                        Reliable Property Care &amp; <span class="gold-underline text-amber-300">Civil Site Support</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
+                        Fast, neat, and dependable lawn mowing, facility cleaning, handyman repairs, and half-ton bakkie rubble removal across Soweto and Gauteng.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#estimator" class="bg-mcw-gold hover:bg-mcw-goldhover text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-mcw-gold/35 flex items-center gap-2 transition">
+                            <i class="fa-solid fa-calculator"></i> Instant Price Estimate
+                        </a>
+                        <a href="https://wa.me/27698777757?text=Hi%20Mazibuko%20Civil%20Works%2C%20I%20would%20like%20to%20request%20a%20quote." target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-7 py-3.5 rounded-xl shadow-lg flex items-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Us
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap gap-6 pt-4 text-sm font-medium text-slate-200">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Free 20 km Callout</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-truck-pickup text-amber-400"></i> Half-Ton Bakkie Agility</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-400"></i> Same-Week Turnaround</span>
+                    </div>
+                </div>
+
+                <!-- Right Dynamic Dashboard Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div id="dashboardCard" class="glass-card rounded-3xl p-6 sm:p-7 text-white shadow-2xl space-y-5">
+                        <div class="flex items-center justify-between">
+                            <span id="slideBadge" class="text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-400/15 px-3 py-1 rounded-full">
+                                Featured Service 01/04
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button id="prevSlide" aria-label="Previous slide" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center transition">
+                                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                                </button>
+                                <button id="nextSlide" aria-label="Next slide" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center transition">
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h2 id="slideTitle" class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+                                Civil Rubble Removal
+                            </h2>
+                            <p id="slideDesc" class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                Half-ton bakkie loading and safe disposal for brick, concrete, and garden refuse. Safe payload up to 630–650 kg (~0.5 m³ heavy rubble) per trip.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 bg-black/25 rounded-2xl p-4 border border-white/10">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-slate-300 block">Starting From</span>
+                                <span id="slidePrice" class="font-display font-extrabold text-xl text-amber-300">R 450</span>
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-slate-300 block">Capacity / Scope</span>
+                                <span id="slideMeta" class="font-semibold text-sm text-white">Up to 650 kg / trip</span>
+                            </div>
+                        </div>
+
+                        <button id="slideEstimateBtn" class="w-full bg-mcw-green hover:bg-mcw-greenhover text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
+                            Estimate This Service <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <!-- Progress Bar & Dots -->
+                        <div class="space-y-3 pt-1">
+                            <div class="h-1 w-full bg-white/15 rounded-full overflow-hidden">
+                                <div id="slideProgress" class="h-full bg-amber-400 progress-bar-fill" style="width: 0%;"></div>
+                            </div>
+                            <div class="flex justify-center gap-2" id="slideDots">
+                                <button data-slide="0" class="w-6 h-2 rounded-full bg-amber-400 transition-all"></button>
+                                <button data-slide="1" class="w-2 h-2 rounded-full bg-white/35 hover:bg-white/60 transition-all"></button>
+                                <button data-slide="2" class="w-2 h-2 rounded-full bg-white/35 hover:bg-white/60 transition-all"></button>
+                                <button data-slide="3" class="w-2 h-2 rounded-full bg-white/35 hover:bg-white/60 transition-all"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES (4 CLICKABLE CARDS) -->
+    <section id="services" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-mcw-green font-bold text-xs uppercase tracking-widest">What We Do</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-mcw-dark mt-2">Core Services</h2>
+            <p class="text-slate-600 mt-3">Click any service below to load it directly into the instant ZAR price estimator.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Rubble Removal -->
+            <button onclick="selectService('rubble')" class="service-card text-left bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-mcw-greenlight text-mcw-green flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-truck-pickup"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-mcw-dark">Civil Rubble Removal</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Ideal for tight gateways and driveways. Half-ton bakkie capacity: up to <strong>630–650 kg (~0.5 m³)</strong> of heavy brick/concrete rubble per trip.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-mcw-green">
+                    <span>From R 450 / load</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </button>
+
+            <!-- Lawn Mowing -->
+            <button onclick="selectService('lawn')" class="service-card text-left bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-mcw-greenlight text-mcw-green flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-mcw-dark">Lawn Mowing &amp; Grounds</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Neat residential, complex, and commercial mowing, edging, brush-cutting, and garden waste clearing.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-mcw-green">
+                    <span>From R 350</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </button>
+
+            <!-- Facility Cleaning -->
+            <button onclick="selectService('cleaning')" class="service-card text-left bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-mcw-greenlight text-mcw-green flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-broom"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-mcw-dark">Facility &amp; Site Cleaning</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Post-renovation cleanups, deep office/building sweeps, paving wash-downs, and site readiness prep.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-mcw-green">
+                    <span>From R 550</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </button>
+
+            <!-- Handyman Repairs -->
+            <button onclick="selectService('handyman')" class="service-card text-left bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-mcw-greenlight text-mcw-green flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-mcw-dark">Handyman &amp; Repairs</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        General property fixes, minor carpentry, painting touch-ups, gate/hinge adjustments, and maintenance callouts.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-mcw-green">
+                    <span>From R 400</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- INSTANT ESTIMATOR & SUPABASE QUOTE FORM -->
+    <section id="estimator" class="py-20 bg-mcw-greenlight/70 border-y border-mcw-green/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: ZAR Instant Estimator -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-mcw-green/15 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-mcw-green">Live ZAR Calculator</span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-mcw-dark mt-1">Instant Price Estimator</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="estService" class="block text-sm font-semibold text-slate-700 mb-1.5">Select Service</label>
+                            <select id="estService" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-mcw-green">
+                                <option value="rubble">Civil Rubble Removal (Half-Ton Bakkie)</option>
+                                <option value="lawn">Lawn Mowing &amp; Grounds</option>
+                                <option value="cleaning">Facility &amp; Site Cleaning</option>
+                                <option value="handyman">Handyman &amp; Repairs</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="estScope" class="block text-sm font-semibold text-slate-700 mb-1.5">Load / Property Size</label>
+                            <select id="estScope" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-mcw-green">
+                                <!-- Populated dynamically -->
+                            </select>
+                            <p id="rubbleNote" class="text-xs text-mcw-green mt-2 bg-mcw-greenlight p-2.5 rounded-lg">
+                                <i class="fa-solid fa-circle-info mr-1"></i> Half-ton bakkie limit: safe payload up to <strong>630–650 kg (~0.5 m³)</strong> of heavy bricks/concrete per trip. Lighter garden refuse can fill the bin.
+                            </p>
+                        </div>
+
+                        <div>
+                            <span class="block text-sm font-semibold text-slate-700 mb-1.5">Distance From Base (Soweto)</span>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button type="button" id="distFree" class="py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-mcw-green bg-mcw-green text-white transition">
+                                    Within 20 km (Free)
+                                </button>
+                                <button type="button" id="distFar" class="py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-mcw-green transition">
+                                    Over 20 km (+R 180)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-mcw-dark text-white rounded-2xl p-5 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-slate-300 block">Estimated Total</span>
+                            <span id="estTotal" class="font-display font-black text-3xl text-amber-300">R 450</span>
+                        </div>
+                        <span class="text-xs text-slate-300 text-right">Indicative guide.<br>Final quote confirmed<br>before work starts.</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Quote Form wired to Supabase -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-mcw-green/15">
+                    <div class="mb-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-mcw-gold">Request Formal Quote</span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-mcw-dark mt-1">Lock In Your Quote Reference</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Submitting generates your <strong>MCW-2026-XXX</strong> tracking code and alerts <strong>quotes@mazibukocivilworks.co.za</strong>.
+                        </p>
+                    </div>
+
+                    <form id="quoteForm" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name *</label>
+                                <input type="text" id="custName" required placeholder="e.g. Thabo Mokoena" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-mcw-green">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
+                                <input type="tel" id="custPhone" required placeholder="e.g. 072 123 4567" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-mcw-green">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Email Address (Optional)</label>
+                            <input type="email" id="custEmail" placeholder="you@example.com" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-mcw-green">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Address / Suburb &amp; Job Notes</label>
+                            <textarea id="custNotes" rows="3" placeholder="Suburb, gate access, type of rubble or yard size, preferred day..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-mcw-green"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button type="submit" id="submitBtn" class="flex-1 min-w-[200px] bg-mcw-green hover:bg-mcw-greenhover text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-mcw-green/25 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Quote Request
+                            </button>
+                            <a id="waDirectBtn" href="https://wa.me/27698777757" target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> Send on WhatsApp
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- Confirmation Banner with Reference Number -->
+                    <div id="quoteSuccess" class="hidden mt-6 bg-mcw-greenlight border border-mcw-green/40 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-mcw-green flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check"></i> Quote Saved
+                                </span>
+                                <h3 class="font-display font-extrabold text-xl text-mcw-dark mt-1">
+                                    Reference: <span id="refCodeDisplay" class="text-mcw-green">MCW-2026-001</span>
+                                </h3>
+                                <p id="modeNote" class="text-xs text-slate-600 mt-1"></p>
+                            </div>
+                            <button type="button" id="copyRefBtn" class="bg-white border border-mcw-green text-mcw-green hover:bg-mcw-green hover:text-white text-xs font-bold px-3 py-2 rounded-lg transition">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy
+                            </button>
+                        </div>
+                        <a id="waRefLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-bold text-mcw-green hover:underline">
+                            <i class="fa-brands fa-whatsapp"></i> Share this reference on WhatsApp (069 877 7757)
+                        </a>
+                    </div>
+
+                    <!-- Direct Contact Strip -->
+                    <div class="mt-6 pt-5 border-t border-slate-100 grid sm:grid-cols-2 gap-3 text-xs">
+                        <a href="mailto:info@mazibukocivilworks.co.za" class="flex items-center gap-2 text-slate-600 hover:text-mcw-green font-medium">
+                            <i class="fa-solid fa-envelope text-mcw-green"></i>
+                            <span><strong>General:</strong> info@mazibukocivilworks.co.za</span>
+                        </a>
+                        <a href="mailto:quotes@mazibukocivilworks.co.za" class="flex items-center gap-2 text-slate-600 hover:text-mcw-gold font-medium">
+                            <i class="fa-solid fa-file-invoice-dollar text-mcw-gold"></i>
+                            <span><strong>Quotes / Rubble:</strong> quotes@mazibukocivilworks.co.za</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY MCW -->
+    <section id="why-mcw" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-mcw-green font-bold text-xs uppercase tracking-widest">Why Choose Us</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-mcw-dark mt-2">Built For Dependable Local Work</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+                <div class="w-11 h-11 rounded-xl bg-amber-100 text-mcw-gold flex items-center justify-center text-lg mb-4">
+                    <i class="fa-solid fa-truck-pickup"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-mcw-dark">Half-Ton Agility</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    Easily accesses narrow residential driveways and tight gateways where bulky tipper trucks cannot fit—carrying up to 630–650 kg safely per trip.
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+                <div class="w-11 h-11 rounded-xl bg-mcw-greenlight text-mcw-green flex items-center justify-center text-lg mb-4">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-mcw-dark">Free 20 km Callout</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    No hidden travel fees across Soweto and nearby Gauteng suburbs within a 20 km radius of our base.
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+                <div class="w-11 h-11 rounded-xl bg-mcw-greenlight text-mcw-green flex items-center justify-center text-lg mb-4">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-mcw-dark">Tracked Quotes</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    Every online request receives a unique reference code (MCW-2026-XXX) for smooth WhatsApp updates and EFT payment matching.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-mcw-dark text-slate-300 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 text-white">
+                        <div class="w-10 h-10 rounded-xl bg-mcw-green flex items-center justify-center">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl">Mazibuko Civil Works</span>
+                    </div>
+                    <p class="text-sm text-slate-400">
+                        Property maintenance, lawn care, facility cleaning, handyman repairs, and half-ton bakkie rubble removal across Soweto &amp; Gauteng.
+                    </p>
+                </div>
+
+                <div class="space-y-2.5 text-sm">
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs mb-3">Contact Details</h4>
+                    <a href="tel:+27698777757" class="flex items-center gap-2 hover:text-amber-300 transition">
+                        <i class="fa-solid fa-phone text-amber-400 w-4"></i> 069 877 7757
+                    </a>
+                    <a href="https://wa.me/27698777757" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-emerald-400 transition">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 w-4"></i> WhatsApp: 069 877 7757
+                    </a>
+                    <a href="mailto:info@mazibukocivilworks.co.za" class="flex items-center gap-2 hover:text-amber-300 transition">
+                        <i class="fa-solid fa-envelope text-amber-400 w-4"></i> info@mazibukocivilworks.co.za
+                    </a>
+                    <a href="mailto:quotes@mazibukocivilworks.co.za" class="flex items-center gap-2 hover:text-amber-300 transition">
+                        <i class="fa-solid fa-file-invoice-dollar text-amber-400 w-4"></i> quotes@mazibukocivilworks.co.za
+                    </a>
+                </div>
+
+                <div class="space-y-2.5 text-sm">
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs mb-3">Service Area</h4>
+                    <p class="flex items-start gap-2">
+                        <i class="fa-solid fa-map-pin text-emerald-400 mt-1 w-4"></i>
+                        <span>Soweto &amp; Greater Gauteng<br>Free callout within <strong>20 km</strong></span>
+                    </p>
+                    <p class="text-xs text-slate-400 pt-2">
+                        Half-ton bakkie safe rubble limit: up to 630–650 kg (~0.5 m³) per trip.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-slate-500">
+                &copy; 2026 Mazibuko Civil Works (MCW). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // 1. SUPABASE CONFIGURATION (Replace with your live keys)
+        // ============================================================
+        const SUPABASE_URL = 'https://ylcabgrdxwkhypppcmsj.supabase.co';
+        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+        const isSupabaseConfigured =
+            SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('ylcabgrdxwkhypppcmsj');
+        const supabaseClient = isSupabaseConfigured
+            ? window.supabase.createClient('https://ylcabgrdxwkhypppcmsj.supabase.co', 'sb_publishable_Ak7OFdFP5QWzahhM35OTOg_9TqlPjC8')
+            : null;
+
+        // ============================================================
+        // 2. MOBILE MENU
+        // ============================================================
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a =>
+            a.addEventListener('click', () => mobileMenu.classList.add('hidden'))
+        );
+
+        // ============================================================
+        // 3. HERO DASHBOARD SLIDER (Auto-cycles every 5s)
+        // ============================================================
+        const slidesData = [
+            {
+                serviceKey: 'rubble',
+                badge: 'Featured Service 01/04',
+                title: 'Civil Rubble Removal',
+                desc: 'Half-ton bakkie loading and safe disposal for brick, concrete, and garden refuse. Safe payload up to 630–650 kg (~0.5 m³ heavy rubble) per trip.',
+                price: 'R 450',
+                meta: 'Up to 650 kg / trip'
+            },
+            {
+                serviceKey: 'lawn',
+                badge: 'Featured Service 02/04',
+                title: 'Lawn Mowing & Grounds',
+                desc: 'Crisp mowing, edging, weed trimming, and garden clearing for homes, townhouses, complexes, and commercial yards.',
+                price: 'R 350',
+                meta: 'Small to large yards'
+            },
+            {
+                serviceKey: 'cleaning',
+                badge: 'Featured Service 03/04',
+                title: 'Facility & Site Cleaning',
+                desc: 'Post-renovation sweeps, paving wash-downs, and deep site cleaning to hand over spotless spaces on schedule.',
+                price: 'R 550',
+                meta: 'Homes & facilities'
+            },
+            {
+                serviceKey: 'handyman',
+                badge: 'Featured Service 04/04',
+                title: 'Handyman & Repairs',
+                desc: 'Reliable everyday repairs, minor carpentry, painting touch-ups, gate adjustments, and property maintenance.',
+                price: 'R 400',
+                meta: 'Fast local callouts'
+            }
+        ];
+
+        const slideEls = document.querySelectorAll('.hero-slide');
+        const dotEls = document.querySelectorAll('#slideDots button');
+        const progressEl = document.getElementById('slideProgress');
+        const dashboardCard = document.getElementById('dashboardCard');
+        let currentSlide = 0;
+        let slideElapsed = 0;
+        let slidePaused = false;
+        const SLIDE_DURATION = 5000;
+
+        function showSlide(index) {
+            currentSlide = (index + slidesData.length) % slidesData.length;
+            slideElapsed = 0;
+
+            slideEls.forEach((el, i) => {
+                el.classList.toggle('opacity-100', i === currentSlide);
+                el.classList.toggle('opacity-0', i !== currentSlide);
+                el.classList.toggle('hero-slide-active', i === currentSlide);
+            });
+
+            dotEls.forEach((dot, i) => {
+                dot.className = i === currentSlide
+                    ? 'w-6 h-2 rounded-full bg-amber-400 transition-all'
+                    : 'w-2 h-2 rounded-full bg-white/35 hover:bg-white/60 transition-all';
+            });
+
+            const d = slidesData[currentSlide];
+            document.getElementById('slideBadge').textContent = d.badge;
+            document.getElementById('slideTitle').textContent = d.title;
+            document.getElementById('slideDesc').textContent = d.desc;
+            document.getElementById('slidePrice').textContent = d.price;
+            document.getElementById('slideMeta').textContent = d.meta;
+        }
+
+        document.getElementById('prevSlide').addEventListener('click', () => showSlide(currentSlide - 1));
+        document.getElementById('nextSlide').addEventListener('click', () => showSlide(currentSlide + 1));
+        dotEls.forEach(dot => dot.addEventListener('click', () => showSlide(Number(dot.dataset.slide))));
+        dashboardCard.addEventListener('mouseenter', () => slidePaused = true);
+        dashboardCard.addEventListener('mouseleave', () => slidePaused = false);
+
+        document.getElementById('slideEstimateBtn').addEventListener('click', () => {
+            selectService(slidesData[currentSlide].serviceKey);
+        });
+
+        setInterval(() => {
+            if (!slidePaused) {
+                slideElapsed += 100;
+                progressEl.style.width = `${(slideElapsed / SLIDE_DURATION) * 100}%`;
+                if (slideElapsed >= SLIDE_DURATION) showSlide(currentSlide + 1);
+            }
+        }, 100);
+
+        // ============================================================
+        // 4. ZAR INSTANT PRICE ESTIMATOR
+        // ============================================================
+        const pricingScopes = {
+            rubble: [
+                { label: '1 Half-Ton Load (Up to 650 kg / ~0.5 m³ rubble)', price: 450 },
+                { label: '2 Half-Ton Loads (Up to 1.3 t / ~1.0 m³ rubble)', price: 850 },
+                { label: '3 Half-Ton Loads (Up to 1.95 t / ~1.5 m³ rubble)', price: 1250 },
+                { label: 'Full Bin Light Garden Refuse (1 load)', price: 400 }
+            ],
+            lawn: [
+                { label: 'Small Yard (Up to 150 m²)', price: 350 },
+                { label: 'Medium Yard (150 – 400 m²)', price: 550 },
+                { label: 'Large / Corner Stand (400+ m²)', price: 850 }
+            ],
+            cleaning: [
+                { label: 'Standard Clean / Sweep', price: 550 },
+                { label: 'Post-Renovation Cleanup', price: 950 },
+                { label: 'Full Facility Deep Clean', price: 1450 }
+            ],
+            handyman: [
+                { label: 'Minor Fix / Callout (Up to 2 hrs)', price: 400 },
+                { label: 'Half-Day Maintenance (4 hrs)', price: 750 },
+                { label: 'Full-Day Maintenance (8 hrs)', price: 1350 }
+            ]
+        };
+
+        const estService = document.getElementById('estService');
+        const estScope = document.getElementById('estScope');
+        const estTotal = document.getElementById('estTotal');
+        const rubbleNote = document.getElementById('rubbleNote');
+        const distFree = document.getElementById('distFree');
+        const distFar = document.getElementById('distFar');
+        const waDirectBtn = document.getElementById('waDirectBtn');
+        let extraDistanceFee = 0;
+
+        function populateScopes() {
+            const svc = estService.value;
+            estScope.innerHTML = '';
+            pricingScopes[svc].forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.price;
+                opt.textContent = item.label;
+                estScope.appendChild(opt);
+            });
+            rubbleNote.classList.toggle('hidden', svc !== 'rubble');
+            updateEstimate();
+        }
+
+        function updateEstimate() {
+            const base = Number(estScope.value || 0);
+            const total = base + extraDistanceFee;
+            estTotal.textContent = `R ${total.toLocaleString('en-ZA')}`;
+            const svcText = estService.options[estService.selectedIndex].text;
+            const scopeText = estScope.options[estScope.selectedIndex]?.text || '';
+            const distText = extraDistanceFee === 0 ? 'Within 20 km (Free)' : 'Over 20 km (+R180)';
+            const msg = `Hi Mazibuko Civil Works! I'd like a quote:\n• Service: ${svcText}\n• Scope: ${scopeText}\n• Distance: ${distText}\n• Estimate: R ${total}`;
+            waDirectBtn.href = `https://wa.me/27698777757?text=${encodeURIComponent(msg)}`;
+        }
+
+        function selectService(key) {
+            estService.value = key;
+            populateScopes();
+            document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        estService.addEventListener('change', populateScopes);
+        estScope.addEventListener('change', updateEstimate);
+        distFree.addEventListener('click', () => {
+            extraDistanceFee = 0;
+            distFree.className = 'py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-mcw-green bg-mcw-green text-white transition';
+            distFar.className = 'py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-mcw-green transition';
+            updateEstimate();
+        });
+        distFar.addEventListener('click', () => {
+            extraDistanceFee = 180;
+            distFar.className = 'py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-mcw-green bg-mcw-green text-white transition';
+            distFree.className = 'py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-mcw-green transition';
+            updateEstimate();
+        });
+
+        populateScopes();
+
+        // ============================================================
+        // 5. QUOTE SUBMISSION (Supabase + MCW-2026-XXX Ref Number)
+        // ============================================================
+        const quoteForm = document.getElementById('quoteForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const quoteSuccess = document.getElementById('quoteSuccess');
+        const refCodeDisplay = document.getElementById('refCodeDisplay');
+        const modeNote = document.getElementById('modeNote');
+        const waRefLink = document.getElementById('waRefLink');
+        const copyRefBtn = document.getElementById('copyRefBtn');
+
+        quoteForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving Quote...';
+
+            const payload = {
+                customer_name: document.getElementById('custName').value.trim(),
+                phone: document.getElementById('custPhone').value.trim(),
+                email: document.getElementById('custEmail').value.trim() || null,
+                service: estService.options[estService.selectedIndex].text,
+                load_or_size: estScope.options[estScope.selectedIndex]?.text || 'Standard',
+                distance_band: extraDistanceFee === 0 ? 'Within 20 km (Free)' : 'Over 20 km (+R180)',
+                estimated_total: Number(estScope.value || 0) + extraDistanceFee,
+                notes: document.getElementById('custNotes').value.trim() || null
+            };
+
+            let refCode = `MCW-2026-${String(Math.floor(100 + Math.random() * 900))}`;
+            let savedLive = false;
+
+            if (supabaseClient) {
+                const { data, error } = await supabaseClient
+                    .from('quotes')
+                    .insert([payload])
+                    .select('reference_number')
+                    .single();
+                if (!error && data?.reference_number) {
+                    refCode = data.reference_number;
+                    savedLive = true;
+                }
+            }
+
+            refCodeDisplay.textContent = refCode;
+            modeNote.textContent = savedLive
+                ? 'Saved to Supabase and emailed to quotes@mazibukocivilworks.co.za.'
+                : 'Demo mode: Connect your SUPABASE_URL & SUPABASE_ANON_KEY in index.html to save live.';
+            const waMsg = `Hi Mazibuko Civil Works! My quote reference is ${refCode}.\n• Name: ${payload.customer_name}\n• Service: ${payload.service}\n• Scope: ${payload.load_or_size}\n• Distance: ${payload.distance_band}\n• Estimate: R ${payload.estimated_total}`;
+            waRefLink.href = `https://wa.me/27698777757?text=${encodeURIComponent(waMsg)}`;
+            quoteSuccess.classList.remove('hidden');
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Quote Request';
+            quoteForm.reset();
+        });
+
+        copyRefBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(refCodeDisplay.textContent);
+            copyRefBtn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Copied!';
+            setTimeout(() => copyRefBtn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i> Copy', 2000);
+        });
+    </script>
+</body>
+</html>
